@@ -27,7 +27,7 @@
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { overflow-x: hidden; }
-    img { max-width: 100%; }
+    img { max-width: 100%; height: auto; }
     html { scroll-behavior: smooth; }
     body {
         background: var(--bg); color: var(--text);
@@ -45,8 +45,8 @@
     .nav-links { display: flex; align-items: center; }
     .nav-links a { color: var(--text); text-decoration: none; margin-left: 28px; font-size: 0.92rem; font-weight: 500; border-bottom: 2px solid transparent; padding-bottom: 3px; }
     .nav-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-    .nav-toggle { display: none; background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; color: var(--text); font-size: 1.1rem; }
-    .nav-cta { background: var(--accent); color: #FFFFFF; font-size: 0.88rem; font-weight: 600; text-decoration: none; padding: 9px 18px; border-radius: 20px; margin-left: 28px; white-space: nowrap; }
+    .nav-toggle { display: none; background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; width: 44px; height: 44px; cursor: pointer; color: var(--text); font-size: 1.1rem; flex-shrink: 0; }
+    .nav-cta { display: inline-flex; align-items: center; background: var(--accent); color: #FFFFFF; font-size: 0.88rem; font-weight: 600; text-decoration: none; padding: 9px 18px; border-radius: 20px; margin-left: 28px; white-space: nowrap; flex-shrink: 0; }
     .nav-cta:hover { background: var(--accent-dark); }
 
     section { width: 100%; padding: 72px 20px; max-width: 1120px; margin: 0 auto; }
@@ -103,7 +103,7 @@
     .slot.on { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
 
     .hero-img-card { background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 28px rgba(22,40,58,0.08); }
-    .hero-img { width: 100%; display: block; }
+    .hero-img { width: 100%; height: auto; max-width: 100%; display: block; }
     .section-head { margin-bottom: 32px; max-width: 680px; }
     .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
     .section-head h2 { font-size: 1.8rem; margin-bottom: 8px; }
@@ -192,31 +192,44 @@
         section { padding: 56px 20px; }
         nav { padding: 12px 20px; }
         .logo { font-size: 1.2rem; }
-        .nav-cta { padding: 8px 14px; font-size: 0.84rem; }
+        .nav-cta { padding: 8px 14px; font-size: 0.84rem; min-height: 44px; margin-left: auto; }
+        .nav-toggle { display: block; margin-left: 12px; }
+        .nav-links { position: fixed; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; background: #FFFFFF; border-bottom: 1px solid var(--line); padding: 12px 20px; transform: translateY(-140%); transition: transform 0.25s ease; max-height: calc(100vh - 68px); overflow-y: auto; }
+        .nav-links.open { transform: translateY(0); }
+        .nav-links a { margin-left: 0; padding: 12px 4px; }
+        .msg-actions { flex-direction: column; }
+        .msg-actions .btn-primary, .msg-actions .btn-secondary { width: 100%; text-align: center; }
+        .builder .btn-primary { width: 100%; text-align: center; }
+        .system-panel .btn-primary { width: 100%; text-align: center; }
     }
     @media (max-width: 640px) {
         body { font-size: 15.5px; }
-        section { padding: 56px 16px; }
+        section { padding: 48px 16px; }
         .hero { padding-top: 48px; padding-bottom: 48px; }
         .hero h1 { font-size: 1.75rem; }
         .btn-row { flex-direction: column; }
         .btn-primary, .btn-secondary { text-align: center; width: 100%; }
         .nav-toggle { display: block; }
-        .logo { font-size: 1rem; }
-        .nav-cta { margin-left: 0; padding: 8px 14px; font-size: 0.84rem; }
-        .nav-links { position: fixed; top: 65px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; background: #FFFFFF; border-bottom: 1px solid var(--line); padding: 12px 20px; transform: translateY(-140%); transition: transform 0.25s ease; }
+        .logo { font-size: 1.125rem; }
+        .nav-cta { margin-left: auto; padding: 8px 14px; font-size: 0.84rem; }
+        .nav-links { position: fixed; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; background: #FFFFFF; border-bottom: 1px solid var(--line); padding: 12px 20px; transform: translateY(-140%); transition: transform 0.25s ease; max-height: calc(100vh - 68px); overflow-y: auto; }
         .nav-links.open { transform: translateY(0); }
         .nav-links a { margin-left: 0; padding: 12px 4px; }
         .section-head h2 { font-size: 1.5rem; }
         .service-grid, .steps, .project-grid { grid-template-columns: 1fr; }
         .service-card { padding: 22px 20px; }
+        .project-body { padding: 22px 20px; }
+        .system-panel { padding: 20px 16px; }
+        .builder { padding: 20px 16px; }
+        .background-strip { padding: 20px; }
+        .step { padding: 20px; }
         footer h2 { font-size: 1.4rem; }
         footer { padding: 52px 16px 36px; }
     }
 
     /* Project filters */
     .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
-    .filter-btn { padding: 9px 18px; border-radius: 20px; border: 1px solid var(--line); background: #FFFFFF; color: var(--text); font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .filter-btn { padding: 11px 18px; min-height: 44px; flex: 0 1 auto; white-space: normal; border-radius: 20px; border: 1px solid var(--line); background: #FFFFFF; color: var(--text); font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit; }
     .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
     .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
     .project-card.hidden { display: none; }
@@ -224,7 +237,7 @@
     /* What would I build for you? */
     #build-for-you { background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
-    .tab-btn { padding: 10px 18px; border-radius: 20px; border: 1px solid var(--line); background: #FFFFFF; color: var(--text); font-size: 0.92rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .tab-btn { padding: 11px 18px; min-height: 44px; flex: 0 1 auto; white-space: normal; border-radius: 20px; border: 1px solid var(--line); background: #FFFFFF; color: var(--text); font-size: 0.92rem; font-weight: 600; cursor: pointer; font-family: inherit; }
     .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
     .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
     .system-panel { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
@@ -243,12 +256,12 @@
     .builder-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
     .builder-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
     .builder label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text); }
-    .builder select, .builder textarea { width: 100%; margin-top: 6px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.95rem; font-family: inherit; color: var(--text); background: #FFFFFF; }
+    .builder select, .builder textarea { width: 100%; margin-top: 6px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 16px; font-family: inherit; color: var(--text); background: #FFFFFF; }
     .builder textarea { resize: vertical; }
     .builder-full { display: block; margin-bottom: 16px; }
     .builder .btn-primary { border: none; cursor: pointer; font-family: inherit; }
     .msg-output { margin-top: 20px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
-    .msg-output p { color: var(--text); font-size: 0.98rem; margin-bottom: 16px; }
+    .msg-output p { color: var(--text); font-size: 0.98rem; margin-bottom: 16px; overflow-wrap: break-word; word-break: break-word; }
     .msg-actions { justify-content: flex-start; }
     .msg-actions .btn-secondary, .msg-actions .btn-primary { cursor: pointer; font-family: inherit; }
     .builder-note { font-size: 0.85rem; color: var(--muted); margin-top: 16px; margin-bottom: 0; }
