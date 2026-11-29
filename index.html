@@ -29,168 +29,110 @@
     body {
         background: var(--bg); color: var(--text);
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        line-height: 1.65; font-size: 16.5px;
+        line-height: 1.6; font-size: 16px;
         -webkit-font-smoothing: antialiased;
     }
     h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; color: var(--text); line-height: 1.25; }
     a { color: var(--accent); }
+    img { display: block; max-width: 100%; }
 
-    .nav-wrap {
-        position: fixed; width: 100%; top: 0; z-index: 1000;
-        background: #FFFFFF; border-bottom: 1px solid var(--line);
-    }
-    nav {
-        max-width: 1080px; margin: 0 auto; padding: 16px 24px;
-        display: flex; justify-content: space-between; align-items: center;
-    }
-    .logo { font-size: 1.05rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+    .nav-wrap { position: fixed; width: 100%; top: 0; z-index: 1000; background: #FFFFFF; border-bottom: 1px solid var(--line); }
+    nav { max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.05rem; font-weight: 700; color: var(--text); text-decoration: none; }
     .logo span { color: var(--accent); }
     .nav-links { display: flex; align-items: center; }
     .nav-links a { color: var(--muted); text-decoration: none; margin-left: 28px; font-size: 0.92rem; font-weight: 500; }
     .nav-links a:hover { color: var(--accent); }
     .nav-toggle { display: none; background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; color: var(--text); font-size: 1.1rem; }
 
-    section { padding: 88px 24px; max-width: 1080px; margin: 0 auto; }
-    .rule { border: none; border-top: 1px solid var(--line); max-width: 1080px; margin: 0 auto; }
+    section { padding: 72px 24px; max-width: 1120px; margin: 0 auto; }
+    .rule { border: none; border-top: 1px solid var(--line); max-width: 1120px; margin: 0 auto; }
 
-    /* Hero */
-    .hero { padding-top: 168px; padding-bottom: 88px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
-    .kicker { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
-    .hero-name { font-size: 1.1rem; font-weight: 600; color: var(--text); margin-bottom: 12px; }
-    .hero h1 { font-size: clamp(2rem, 3.4vw, 2.7rem); margin-bottom: 20px; }
-    .hero p.lead { font-size: 1.08rem; color: var(--muted); max-width: 520px; margin-bottom: 32px; }
+    .hero { padding-top: 152px; padding-bottom: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .kicker { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .hero-name { font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(2rem, 3.4vw, 2.6rem); margin-bottom: 16px; }
+    .hero p.lead { font-size: 1.05rem; color: var(--muted); max-width: 500px; margin-bottom: 28px; }
     .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-primary, .btn-secondary {
-        padding: 13px 26px; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
-        text-decoration: none; display: inline-block; transition: border-color 0.2s ease, background 0.2s ease;
-    }
+    .btn-primary, .btn-secondary { padding: 13px 26px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-decoration: none; display: inline-block; }
     .btn-primary { background: var(--accent); color: #FFFFFF; border: 1px solid var(--accent); }
     .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
     .btn-secondary { background: #FFFFFF; border: 1px solid var(--line); color: var(--text); }
     .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-    .hero-note { font-size: 0.88rem; color: var(--muted); margin-top: 20px; }
+    .hero-note { font-size: 0.88rem; color: var(--muted); margin-top: 18px; }
+    .hero-photo { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    .hero-photo img { width: 100%; height: 320px; object-fit: cover; }
+    .hero-photo figcaption { background: #FFFFFF; padding: 14px 18px; font-size: 0.9rem; color: var(--muted); }
 
-    /* Dashboard preview (hero visual) */
-    .dash {
-        background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-        overflow: hidden; box-shadow: 0 4px 24px rgba(22, 40, 58, 0.06);
-    }
-    .dash-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); }
-    .dash-bar .title { font-size: 0.92rem; font-weight: 600; color: var(--text); }
-    .dash-bar .today { font-size: 0.8rem; color: var(--muted); }
-    .dash-body { padding: 20px; }
-    .dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
-    .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
-    .stat .num { font-size: 1.4rem; font-weight: 700; color: var(--text); line-height: 1.2; }
-    .stat .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .chart { display: flex; align-items: flex-end; gap: 8px; height: 88px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 14px 10px; margin-bottom: 16px; }
-    .chart i { flex: 1; background: var(--accent); border-radius: 3px 3px 0 0; display: block; }
-    .chart i:nth-child(2), .chart i:nth-child(5) { background: var(--text); }
-    .appt { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 2px; border-top: 1px solid var(--line); font-size: 0.9rem; }
-    .appt:first-of-type { border-top: none; }
-    .appt .time { color: var(--muted); font-size: 0.84rem; font-weight: 500; }
-    .pill { font-size: 0.74rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
-    .pill.teal { background: rgba(15, 118, 110, 0.09); color: var(--accent); }
-    .pill.navy { background: rgba(22, 40, 58, 0.07); color: var(--text); }
-    .pill.grey { background: #F1F0EC; color: var(--muted); }
-
-    .section-head { margin-bottom: 40px; max-width: 680px; }
-    .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-    .section-head h2 { font-size: 1.9rem; margin-bottom: 10px; }
+    .section-head { margin-bottom: 32px; max-width: 680px; }
+    .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .section-head h2 { font-size: 1.8rem; margin-bottom: 8px; }
     .section-head p { color: var(--muted); font-size: 1rem; }
-    .about-text { max-width: 680px; color: var(--muted); font-size: 1.05rem; }
+    .about-text { max-width: 720px; color: var(--muted); font-size: 1.05rem; }
 
-    /* Services — 2-column cards */
     .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .service-card {
-        background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-        padding: 28px; box-shadow: 0 2px 10px rgba(22, 40, 58, 0.03);
-    }
-    .service-card .num { font-size: 0.82rem; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
-    .service-card h3 { font-size: 1.18rem; margin-bottom: 10px; }
-    .service-card p { color: var(--muted); font-size: 0.98rem; }
-    .service-card .goodfor { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
+    .service-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+    .service-card .num { font-size: 0.82rem; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+    .service-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .service-card p { color: var(--muted); font-size: 0.96rem; }
+    .service-card .goodfor { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--muted); }
     .service-card .goodfor b { color: var(--text); font-weight: 600; }
 
-    /* Projects */
-    .project-list { display: flex; flex-direction: column; gap: 20px; }
-    .project-card {
-        background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 30px;
-        display: grid; grid-template-columns: 1fr 320px; gap: 30px; align-items: center;
-        box-shadow: 0 2px 10px rgba(22, 40, 58, 0.03);
-    }
-    .project-card .tag { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-    .project-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
-    .project-card p { color: var(--muted); font-size: 0.98rem; max-width: 560px; }
-    .project-card .whatyouget { margin-top: 14px; font-size: 0.95rem; color: var(--text); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+    .step .num { font-size: 0.82rem; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+    .step h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 0.92rem; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .project-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .project-card img { width: 100%; height: 180px; object-fit: cover; }
+    .project-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .project-card .tag { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .project-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .project-card p { color: var(--muted); font-size: 0.94rem; }
+    .project-card .whatyouget { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--text); }
     .project-card .whatyouget b { font-weight: 600; }
-    .project-card .includes { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
-    .project-card .includes span { font-size: 0.78rem; font-weight: 500; color: var(--text); background: var(--soft); border: 1px solid var(--line); padding: 5px 12px; border-radius: 20px; }
-    .mock { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 16px; font-size: 0.86rem; }
-    .mock .mock-title { font-size: 0.8rem; font-weight: 600; color: var(--text); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .mock .mock-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 2px; border-top: 1px solid var(--line); }
-    .mock .mock-row:first-of-type { border-top: none; }
-    .mock .bar-track { height: 8px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: 6px; }
-    .mock .bar-fill { height: 100%; background: var(--accent); border-radius: 6px; }
-    .mock .bar-fill.navy { background: var(--text); }
-    .mock .note { background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 12px; color: var(--muted); font-size: 0.84rem; }
-    .mock .note b { color: var(--text); font-weight: 600; }
-    .also-built { margin-top: 28px; color: var(--muted); font-size: 0.95rem; max-width: 760px; }
+    .also-built { margin-top: 24px; color: var(--muted); font-size: 0.95rem; max-width: 800px; }
     .also-built b { color: var(--text); }
 
-    /* Background timeline */
-    .timeline-row { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
-    .timeline-row:last-child { border-bottom: 1px solid var(--line); }
-    .timeline-row .date { color: var(--muted); font-size: 0.86rem; font-weight: 600; }
-    .timeline-row h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .timeline-row p { color: var(--muted); font-size: 0.92rem; }
+    .background-strip { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; color: var(--muted); font-size: 1rem; }
+    .background-strip b { color: var(--text); }
 
-    .stack-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
-    .stack-chip {
-        border: 1px solid var(--line); padding: 9px 18px; border-radius: 20px;
-        font-size: 0.86rem; font-weight: 500; color: var(--text); background: var(--card);
-    }
-
-    footer { padding: 72px 24px 44px; border-top: 1px solid var(--line); text-align: center; max-width: 1080px; margin: 0 auto; }
-    footer .eyebrow { margin-bottom: 10px; }
-    footer h2 { font-size: 1.8rem; margin-bottom: 14px; }
-    footer p { color: var(--muted); margin-bottom: 30px; max-width: 560px; margin-left: auto; margin-right: auto; }
+    footer { padding: 64px 24px 40px; border-top: 1px solid var(--line); text-align: center; max-width: 1120px; margin: 0 auto; }
+    footer .eyebrow { margin-bottom: 8px; }
+    footer h2 { font-size: 1.7rem; margin-bottom: 12px; }
+    footer p { color: var(--muted); margin-bottom: 26px; max-width: 520px; margin-left: auto; margin-right: auto; }
     footer .btn-row { justify-content: center; }
-    .social-row { display: flex; justify-content: center; gap: 28px; margin-top: 34px; font-size: 0.92rem; flex-wrap: wrap; }
+    .social-row { display: flex; justify-content: center; gap: 28px; margin-top: 30px; font-size: 0.92rem; flex-wrap: wrap; }
     .social-row a { color: var(--muted); text-decoration: none; font-weight: 500; }
     .social-row a:hover { color: var(--accent); }
-    .copyright { margin-top: 36px; font-size: 0.82rem; color: var(--muted); }
+    .copyright { margin-top: 32px; font-size: 0.82rem; color: var(--muted); }
 
     @media (max-width: 900px) {
-        .hero { grid-template-columns: 1fr; gap: 44px; padding-top: 140px; }
-        .dash { max-width: 520px; }
-        .project-card { grid-template-columns: 1fr; }
+        .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 132px; }
+        .hero-photo { max-width: 560px; }
+        .hero-photo img { height: 260px; }
+        .steps { grid-template-columns: 1fr 1fr; }
+        .project-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
         body { font-size: 15.5px; }
-        section { padding: 64px 20px; }
-        .hero { padding-top: 116px; padding-bottom: 56px; }
+        section { padding: 56px 20px; }
+        .hero { padding-top: 112px; padding-bottom: 48px; }
         .hero h1 { font-size: 1.75rem; }
-        .hero p.lead { font-size: 1rem; }
         .btn-row { flex-direction: column; }
         .btn-primary, .btn-secondary { text-align: center; width: 100%; }
         .nav-toggle { display: block; }
-        .nav-links {
-            position: fixed; top: 65px; left: 0; right: 0;
-            flex-direction: column; align-items: stretch; gap: 4px;
-            background: #FFFFFF; border-bottom: 1px solid var(--line);
-            padding: 12px 20px; transform: translateY(-140%); transition: transform 0.25s ease;
-        }
+        .nav-links { position: fixed; top: 65px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; background: #FFFFFF; border-bottom: 1px solid var(--line); padding: 12px 20px; transform: translateY(-140%); transition: transform 0.25s ease; }
         .nav-links.open { transform: translateY(0); }
         .nav-links a { margin-left: 0; padding: 12px 4px; }
-        .section-head h2 { font-size: 1.55rem; }
-        .service-grid { grid-template-columns: 1fr; }
-        .service-card { padding: 24px 20px; }
-        .project-card { padding: 24px 20px; }
-        .project-card h3 { font-size: 1.15rem; }
-        .timeline-row { grid-template-columns: 1fr; gap: 6px; }
-        footer h2 { font-size: 1.45rem; }
-        footer { padding: 56px 20px 40px; }
+        .section-head h2 { font-size: 1.5rem; }
+        .service-grid, .steps, .project-grid { grid-template-columns: 1fr; }
+        .service-card { padding: 22px 20px; }
+        .project-card img { height: 200px; }
+        footer h2 { font-size: 1.4rem; }
+        footer { padding: 52px 20px 36px; }
     }
 </style>
 </head>
@@ -204,7 +146,6 @@
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#projects">Projects</a>
-        <a href="#experience">Background</a>
         <a href="#contact">Contact</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
@@ -216,29 +157,17 @@
         <div class="kicker">Available for new projects</div>
         <div class="hero-name">Muhammad Abdullah</div>
         <h1>A clear website and a simple dashboard for your business</h1>
-        <p class="lead">I build business websites and dashboards that help small businesses get more customers, take bookings, and stop doing the same manual work every day. You tell me the problem in plain words &mdash; I build it, and hand it over ready to use.</p>
+        <p class="lead">I build websites and dashboards that help small businesses get more customers and take bookings &mdash; without the daily manual work.</p>
         <div class="btn-row">
             <a href="mailto:muabdullah0809@gmail.com" class="btn-primary">Email me</a>
-            <a href="https://wa.me/923243676105?text=Hi%20Abdullah%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20website%20or%20dashboard%20for%20my%20business." class="btn-secondary" target="_blank">WhatsApp me</a>
+            <a href="https://wa.me/923243676105?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20or%20dashboard." class="btn-secondary" target="_blank">WhatsApp me</a>
         </div>
         <p class="hero-note">Free first chat &middot; Clear quote before you commit &middot; Usually replies within 24 hours</p>
     </div>
-    <div class="dash" aria-label="Example business dashboard">
-        <div class="dash-bar"><span class="title">Your business, at a glance</span><span class="today">Today</span></div>
-        <div class="dash-body">
-            <div class="dash-stats">
-                <div class="stat"><div class="num">12</div><div class="lbl">Bookings today</div></div>
-                <div class="stat"><div class="num">8</div><div class="lbl">New enquiries</div></div>
-                <div class="stat"><div class="num">5</div><div class="lbl">Jobs pending</div></div>
-            </div>
-            <div class="chart" aria-hidden="true">
-                <i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:56%"></i><i style="height:92%"></i><i style="height:70%"></i>
-            </div>
-            <div class="appt"><span><span class="time">10:00</span> &nbsp;Haircut booking &mdash; Sara</span><span class="pill teal">Confirmed</span></div>
-            <div class="appt"><span><span class="time">11:30</span> &nbsp;Dental check-up &mdash; Ahmed</span><span class="pill navy">New</span></div>
-            <div class="appt"><span><span class="time">13:00</span> &nbsp;Cleaning job &mdash; Team A</span><span class="pill grey">Pending</span></div>
-        </div>
-    </div>
+    <figure class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A small business owner taking a payment from a customer" loading="lazy">
+        <figcaption>Your business, running smoothly &mdash; customers pay, bookings come in, nothing gets lost.</figcaption>
+    </figure>
 </section>
 
 <hr class="rule">
@@ -247,11 +176,8 @@
     <div class="section-head">
         <div class="eyebrow">About</div>
         <h2>Who I am</h2>
-        <p>A developer who builds practical tools for real businesses &mdash; not demos.</p>
     </div>
-    <p class="about-text">
-        I&rsquo;m Muhammad Abdullah, a Computer Science student at Emerson University, Multan. I build websites and simple dashboards for small businesses &mdash; a website that brings in customers, a booking page that fills itself, or a dashboard that shows your bookings, customers and jobs in one place instead of five spreadsheets. I keep things simple, explain everything in plain words, and deliver something you can actually use day to day.
-    </p>
+    <p class="about-text">I&rsquo;m Muhammad Abdullah, a Computer Science student at Emerson University, Multan. I build practical websites and dashboards for small businesses &mdash; plain words, clear prices, delivered ready to use.</p>
 </section>
 
 <hr class="rule">
@@ -266,26 +192,26 @@
         <div class="service-card">
             <div class="num">01</div>
             <h3>Business Websites &amp; Landing Pages</h3>
-            <p>A fast, clean website for your business &mdash; what you do, how to book or contact you, and why customers should choose you. Built so visitors take action, not just look around.</p>
-            <p class="goodfor"><b>Good for:</b> salons, clinics, gyms, cleaning companies, tour operators, and any small business that still runs on phone calls and social media only.</p>
+            <p>A fast, clean website &mdash; what you do, how to book, and why customers should choose you.</p>
+            <p class="goodfor"><b>Good for:</b> salons, clinics, gyms, and any small business still running on phone calls.</p>
         </div>
         <div class="service-card">
             <div class="num">02</div>
             <h3>Dashboards &amp; Internal Tools</h3>
-            <p>One simple screen for your whole business &mdash; bookings, customers, jobs, and payments in one place, kept up to date automatically, instead of checking notes and spreadsheets all day.</p>
-            <p class="goodfor"><b>Good for:</b> businesses with repeat bookings, multiple staff or branches, or jobs that need tracking from start to finish.</p>
+            <p>One screen for bookings, customers, jobs and payments &mdash; updated automatically, no spreadsheets.</p>
+            <p class="goodfor"><b>Good for:</b> repeat bookings, multiple staff or branches.</p>
         </div>
         <div class="service-card">
             <div class="num">03</div>
             <h3>AI Chatbots &amp; Integrations</h3>
-            <p>A chatbot on your website that answers common customer questions using what you already tell it &mdash; opening hours, prices, services &mdash; and connects to the tools you already use.</p>
-            <p class="goodfor"><b>Good for:</b> businesses that get the same questions again and again on WhatsApp, email, or their website.</p>
+            <p>A chatbot that answers common questions &mdash; hours, prices, services &mdash; using your own information.</p>
+            <p class="goodfor"><b>Good for:</b> businesses that get the same questions again and again.</p>
         </div>
         <div class="service-card">
             <div class="num">04</div>
             <h3>AI Voice Callers</h3>
-            <p>An automated caller that can answer incoming calls, book appointments, follow up with leads, or answer common questions when you can&rsquo;t pick up the phone.</p>
-            <p class="goodfor"><b>Good for:</b> busy clinics, salons, and service businesses that miss calls during work hours.</p>
+            <p>An automated caller that answers, books appointments and follows up when you can&rsquo;t pick up.</p>
+            <p class="goodfor"><b>Good for:</b> busy clinics and salons that miss calls.</p>
         </div>
     </div>
 </section>
@@ -296,28 +222,27 @@
     <div class="section-head">
         <div class="eyebrow">Process</div>
         <h2>How it works</h2>
-        <p>No long forms, no confusing quotes &mdash; just a simple back and forth.</p>
     </div>
-    <div class="service-grid">
-        <div class="service-card">
+    <div class="steps">
+        <div class="step">
             <div class="num">01</div>
-            <h3>You tell me the problem</h3>
-            <p>Message me on WhatsApp or email with what you&rsquo;re trying to solve. No technical detail needed &mdash; I&rsquo;ll ask the right questions.</p>
+            <h3>Tell me the problem</h3>
+            <p>WhatsApp or email &mdash; no tech talk needed.</p>
         </div>
-        <div class="service-card">
+        <div class="step">
             <div class="num">02</div>
-            <h3>I scope it and quote a price</h3>
-            <p>You get a clear idea of what I&rsquo;ll build, how long it&rsquo;ll take, and what it costs &mdash; before any commitment. Pricing depends on scope, and the first conversation is free.</p>
+            <h3>Clear quote</h3>
+            <p>What I&rsquo;ll build, how long, what it costs. First chat is free.</p>
         </div>
-        <div class="service-card">
+        <div class="step">
             <div class="num">03</div>
-            <h3>I build and keep you updated</h3>
-            <p>I share progress as I go instead of disappearing until the end, so there are no surprises.</p>
+            <h3>I build it</h3>
+            <p>With updates as I go &mdash; no surprises.</p>
         </div>
-        <div class="service-card">
+        <div class="step">
             <div class="num">04</div>
-            <h3>You get something ready to use</h3>
-            <p>Delivered working, with a short walkthrough so you know how to use it &mdash; plus support if something needs adjusting after.</p>
+            <h3>Ready to use</h3>
+            <p>Delivered working, with a walkthrough and support after.</p>
         </div>
     </div>
 </section>
@@ -328,102 +253,65 @@
     <div class="section-head">
         <div class="eyebrow">Projects</div>
         <h2>What I can build for your business</h2>
-        <p>Clear examples, in plain words. CarbonLens is a real build; the others are example builds to show what yours could look like.</p>
+        <p>CarbonLens is a real build; the others are example builds, so you can see how yours would work.</p>
     </div>
-    <div class="project-list">
+    <div class="project-grid">
         <div class="project-card">
-            <div>
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Golden crop field at sunset" loading="lazy">
+            <div class="project-body">
                 <div class="tag">Real build &middot; Web app</div>
                 <h3>CarbonLens &mdash; Carbon Footprint Calculator</h3>
-                <p>A website that works out the carbon footprint of cotton and rice. You answer simple questions step by step, it does the maths, and you get a clear PDF report you can share or keep.</p>
-                <p class="whatyouget"><b>What you get:</b> a step-by-step form, a PDF report, and your past reports saved in one place.</p>
-                <div class="includes"><span>Step-by-step form</span><span>PDF reports</span><span>Saved history</span></div>
-            </div>
-            <div class="mock" aria-label="CarbonLens preview">
-                <div class="mock-title"><span>Carbon report &mdash; Cotton</span><span>2025</span></div>
-                <div>Cotton footprint<div class="bar-track"><div class="bar-fill" style="width:64%"></div></div></div>
-                <div style="margin-top:10px">Rice footprint<div class="bar-track"><div class="bar-fill navy" style="width:42%"></div></div></div>
-                <div class="mock-row"><span>PDF report</span><span class="pill teal">Ready</span></div>
+                <p>A website that works out the carbon footprint of cotton and rice. Answer simple questions, get a clear PDF report.</p>
+                <p class="whatyouget"><b>What you get:</b> step-by-step form, PDF report, saved history.</p>
             </div>
         </div>
         <div class="project-card">
-            <div>
+            <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hair salon interior with styling chairs" loading="lazy">
+            <div class="project-body">
                 <div class="tag">Example build &middot; Booking website</div>
                 <h3>Salon Booking Website</h3>
-                <p>A website for a salon or beauty business. Customers see your services and prices, pick a time that suits them, and book online &mdash; no more missed calls or back-and-forth messages to take a booking.</p>
-                <p class="whatyouget"><b>What you get:</b> online booking, a services &amp; prices page, and a WhatsApp confirmation for every booking.</p>
-                <div class="includes"><span>Online booking</span><span>Services &amp; prices</span><span>WhatsApp confirmation</span></div>
-            </div>
-            <div class="mock" aria-label="Salon booking website preview">
-                <div class="mock-title"><span>Book an appointment</span><span class="pill teal">Example</span></div>
-                <div class="mock-row"><span>Haircut &mdash; 45 mins</span><span>Your price</span></div>
-                <div class="mock-row"><span>Today &mdash; 10:00, 11:30, 13:00</span><span class="pill navy">Pick a time</span></div>
-                <div class="note"><b>Booking confirmed</b> &mdash; sent to the customer on WhatsApp.</div>
+                <p>Customers see services and prices, pick a time, and book online &mdash; no more missed calls.</p>
+                <p class="whatyouget"><b>What you get:</b> online booking, prices page, WhatsApp confirmation.</p>
             </div>
         </div>
         <div class="project-card">
-            <div>
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Modern dental clinic treatment room" loading="lazy">
+            <div class="project-body">
                 <div class="tag">Example build &middot; Appointments</div>
                 <h3>Clinic Appointment System</h3>
-                <p>A booking page and simple dashboard for a clinic. Patients book an appointment online, and your team sees the day&rsquo;s appointments in one list &mdash; who is coming, when, and what is still to confirm.</p>
-                <p class="whatyouget"><b>What you get:</b> online appointment booking, a daily appointments list, and confirmations without phone tag.</p>
-                <div class="includes"><span>Appointment booking</span><span>Daily list</span><span>Patient dashboard</span></div>
-            </div>
-            <div class="mock" aria-label="Clinic appointment system preview">
-                <div class="mock-title"><span>Today&rsquo;s appointments</span><span class="pill teal">Example</span></div>
-                <div class="mock-row"><span>10:00 &mdash; Check-up</span><span class="pill teal">Confirmed</span></div>
-                <div class="mock-row"><span>11:30 &mdash; Follow-up</span><span class="pill navy">New</span></div>
-                <div class="mock-row"><span>13:00 &mdash; Consultation</span><span class="pill grey">To confirm</span></div>
+                <p>Patients book online; your team sees the day&rsquo;s appointments in one list.</p>
+                <p class="whatyouget"><b>What you get:</b> online booking, daily list, confirmations.</p>
             </div>
         </div>
         <div class="project-card">
-            <div>
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Gym interior with dumbbells and equipment" loading="lazy">
+            <div class="project-body">
                 <div class="tag">Example build &middot; Memberships</div>
                 <h3>Gym Member Dashboard</h3>
-                <p>A dashboard for a gym. It keeps members, memberships and renewals in one place, so you can see at a glance who has joined, whose membership is ending, and who came in today.</p>
-                <p class="whatyouget"><b>What you get:</b> a member list, membership renewals, and attendance in one simple screen.</p>
-                <div class="includes"><span>Member list</span><span>Renewals</span><span>Attendance</span></div>
-            </div>
-            <div class="mock" aria-label="Gym member dashboard preview">
-                <div class="mock-title"><span>Members</span><span class="pill teal">Example</span></div>
-                <div class="mock-row"><span>Active members</span><span class="pill teal">86 members</span></div>
-                <div class="mock-row"><span>Renewals due this week</span><span class="pill grey">9 due</span></div>
-                <div class="mock-row"><span>Checked in today</span><span class="pill navy">34 visits</span></div>
-                <div style="margin-top:12px">Renewals done<div class="bar-track"><div class="bar-fill" style="width:72%"></div></div></div>
+                <p>Members, memberships and renewals in one place &mdash; who joined, who&rsquo;s due, who came in today.</p>
+                <p class="whatyouget"><b>What you get:</b> member list, renewals, attendance.</p>
             </div>
         </div>
         <div class="project-card">
-            <div>
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Mountain peaks above the clouds at sunset" loading="lazy">
+            <div class="project-body">
                 <div class="tag">Example build &middot; Tours</div>
                 <h3>Tour Booking Dashboard</h3>
-                <p>A booking system for a tour operator. Customers book a trip online, and you see trips, dates, seats and payments in one place &mdash; so a seat is never sold twice and nothing is tracked on paper.</p>
-                <p class="whatyouget"><b>What you get:</b> online trip booking, seats and dates in one list, and payments tracked per trip.</p>
-                <div class="includes"><span>Trip booking</span><span>Seats &amp; dates</span><span>Payments</span></div>
-            </div>
-            <div class="mock" aria-label="Tour booking dashboard preview">
-                <div class="mock-title"><span>Trips</span><span class="pill teal">Example</span></div>
-                <div class="mock-row"><span>Skardu tour &mdash; 14 seats</span><span class="pill teal">8 booked</span></div>
-                <div class="mock-row"><span>Hunza tour &mdash; 20 seats</span><span class="pill navy">12 booked</span></div>
-                <div class="mock-row"><span>Payment received</span><span class="pill teal">Paid</span></div>
+                <p>Customers book a trip online; you see trips, dates, seats and payments in one place.</p>
+                <p class="whatyouget"><b>What you get:</b> trip booking, seats and dates, payments.</p>
             </div>
         </div>
         <div class="project-card">
-            <div>
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Small team working on laptops around a table" loading="lazy">
+            <div class="project-body">
                 <div class="tag">Example build &middot; Dashboard</div>
                 <h3>Business Dashboard</h3>
-                <p>One simple screen for a small business. Bookings, customers, jobs and payments in one place &mdash; so you can see what is coming in, what is due, and what needs attention, without checking five spreadsheets.</p>
-                <p class="whatyouget"><b>What you get:</b> bookings, customers, jobs and payments in one screen, kept up to date.</p>
-                <div class="includes"><span>Bookings</span><span>Customers</span><span>Jobs</span><span>Payments</span></div>
-            </div>
-            <div class="mock" aria-label="Business dashboard preview">
-                <div class="mock-title"><span>Your business today</span><span class="pill teal">Example</span></div>
-                <div class="mock-row"><span>Bookings today</span><span class="pill navy">12 booked</span></div>
-                <div class="mock-row"><span>Payment received</span><span class="pill teal">Paid</span></div>
-                <div class="mock-row"><span>Jobs pending</span><span class="pill grey">5 pending</span></div>
+                <p>Bookings, customers, jobs and payments on one screen &mdash; no more five spreadsheets.</p>
+                <p class="whatyouget"><b>What you get:</b> everything in one screen, kept up to date.</p>
             </div>
         </div>
     </div>
-    <p class="also-built"><b>Also built:</b> OmniLead &mdash; a tool that finds real business contacts and keeps the list clean and organised. Content-Forge &mdash; a tool that turns an idea into a finished YouTube or TikTok video, with script, voice-over and editing. Want one of these for your business? Tell me what you do on WhatsApp or email &mdash; I&rsquo;ll tell you what fits and what it would cost, before you commit to anything.</p>
+    <p class="also-built"><b>Also built:</b> OmniLead &mdash; finds real business contacts and keeps the list clean. Content-Forge &mdash; turns an idea into a finished YouTube or TikTok video.</p>
 </section>
 
 <hr class="rule">
@@ -433,48 +321,16 @@
         <div class="eyebrow">Background</div>
         <h2>Background</h2>
     </div>
-    <div class="timeline-row">
-        <div class="date">2024 &mdash; Present</div>
-        <div>
-            <h3>BS Computer Science</h3>
-            <p>Emerson University, Multan &mdash; focused on software engineering, data structures, and applied AI.</p>
-        </div>
-    </div>
-    <div class="timeline-row">
-        <div class="date">2024 &mdash; Present</div>
-        <div>
-            <h3>Independent Developer</h3>
-            <p>Designing and building websites, dashboards, and AI tools for businesses and personal projects &mdash; end to end, from planning to delivery.</p>
-        </div>
-    </div>
-</section>
-
-<hr class="rule">
-
-<section id="stack">
-    <div class="section-head">
-        <div class="eyebrow">Skills</div>
-        <h2>Tools I work with</h2>
-    </div>
-    <div class="stack-wrap">
-        <div class="stack-chip">Python</div>
-        <div class="stack-chip">LLM APIs (OpenAI, Groq)</div>
-        <div class="stack-chip">Flask</div>
-        <div class="stack-chip">PyQt5 / PySide6</div>
-        <div class="stack-chip">Voice &amp; TTS Systems</div>
-        <div class="stack-chip">Vector Databases / RAG</div>
-        <div class="stack-chip">PostgreSQL</div>
-        <div class="stack-chip">Automation &amp; Bots</div>
-    </div>
+    <div class="background-strip"><b>BS Computer Science, Emerson University, Multan (2024&ndash;present).</b> I work with Python, Flask, PostgreSQL and AI tools &mdash; from planning to delivery.</div>
 </section>
 
 <footer id="contact">
     <div class="eyebrow">Contact</div>
     <h2>Tell me about your business.</h2>
-    <p>What do you need &mdash; a website, a booking page, or a dashboard to run things more easily? Message me and I&rsquo;ll reply within 24 hours.</p>
+    <p>A website, a booking page, or a dashboard to run things more easily? Message me &mdash; I&rsquo;ll reply within 24 hours.</p>
     <div class="btn-row">
         <a href="mailto:muabdullah0809@gmail.com" class="btn-primary">muabdullah0809@gmail.com</a>
-        <a href="https://wa.me/923243676105?text=Hi%20Abdullah%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20website%20or%20dashboard%20for%20my%20business." class="btn-secondary" target="_blank">WhatsApp: +92 324 3676105</a>
+        <a href="https://wa.me/923243676105?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20or%20dashboard." class="btn-secondary" target="_blank">WhatsApp: +92 324 3676105</a>
     </div>
     <div class="social-row">
         <a href="https://wa.me/923243676105" target="_blank">WhatsApp</a>
