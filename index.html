@@ -108,12 +108,12 @@
 
     /* Services */
     .service-list { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-    .service-row { display: grid; grid-template-columns: 34px 240px 1fr; gap: 24px; padding: 30px 26px; border-top: 1px solid var(--line); align-items: baseline; }
+    .service-row { display: grid; grid-template-columns: 34px 240px 1fr; gap: 6px 24px; padding: 26px 26px; border-top: 1px solid var(--line); align-items: start; }
     .service-list .service-row:first-child { border-top: none; }
     .service-row .num { font-family: 'JetBrains Mono', monospace; color: var(--text-dim); font-size: 0.85rem; }
     .service-row h3 { font-size: 1.2rem; color: var(--green); }
     .service-row p { color: var(--text-dim); font-size: 1rem; }
-    .service-row .goodfor { display: block; margin-top: 8px; font-size: 0.88rem; color: var(--text); }
+    .service-row .goodfor { display: block; grid-column: 2 / 4; margin-top: 2px; font-size: 0.88rem; color: var(--text); }
     .service-row .goodfor b { color: var(--heading); font-weight: 600; }
 
     /* Projects */
@@ -127,6 +127,8 @@
     .project-row .file-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-dim); margin-bottom: 10px; }
     .project-row h3 { font-size: 1.3rem; margin-bottom: 10px; }
     .project-row p { color: var(--text-dim); font-size: 1rem; max-width: 640px; }
+    .project-row .whatyouget { margin-top: 14px; font-size: 0.95rem; color: var(--text); }
+    .project-row .whatyouget b { color: var(--green); font-weight: 600; }
     .project-row .includes { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
     .project-row .includes span { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--blue); border: 1px solid var(--line); padding: 5px 13px; border-radius: 20px; }
     .mock { background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-size: 0.85rem; }
@@ -170,6 +172,7 @@
         .service-row { grid-template-columns: 30px 1fr; }
         .service-row h3 { grid-column: 2; }
         .service-row p { grid-column: 2; }
+        .service-row .goodfor { grid-column: 2; }
         .project-row { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
@@ -190,6 +193,7 @@
         .section-head h2 { font-size: 1.5rem; }
         .service-row { grid-template-columns: 1fr; gap: 8px; padding: 22px 20px; }
         .service-row .num { display: none; }
+        .service-row .goodfor { grid-column: 1; }
         .project-row { padding: 22px; }
         .project-row h3 { font-size: 1.15rem; }
         .timeline-row { grid-template-columns: 1fr; gap: 6px; }
@@ -207,7 +211,6 @@
         <a href="#services">services</a>
         <a href="#process">process</a>
         <a href="#projects">projects</a>
-        <a href="#samples">samples</a>
         <a href="#experience">background</a>
         <a href="#contact">contact</a>
     </div>
@@ -337,132 +340,104 @@
     <div class="section-head">
         <div>
             <div class="label">projects</div>
-            <h2>Selected projects</h2>
+            <h2>What I can build for your business</h2>
         </div>
-        <p>Real things I&rsquo;ve built — shown here so you can see how they work, not just how they look.</p>
+        <p>Clear examples, in plain words. CarbonLens is a real build; the others are example builds to show what yours could look like.</p>
     </div>
     <div class="project-list">
         <div class="project-row">
             <div>
-                <div class="file-tag">web app &middot; reporting</div>
-                <h3>CarbonLens — Carbon Footprint Platform</h3>
-                <p>A web app for businesses that need to measure the carbon footprint of cotton and rice. It walks you through your data step by step, works it out using standard methods, and gives you a clear PDF report you can share. A built-in helper answers questions, and your past reports are saved in one place.</p>
-                <div class="includes"><span>Step-by-step form</span><span>PDF reports</span><span>Saved history</span><span>Built-in helper</span></div>
+                <div class="file-tag">real build &middot; web app</div>
+                <h3>CarbonLens — Carbon Footprint Calculator</h3>
+                <p>A website that works out the carbon footprint of cotton and rice. You answer simple questions step by step, it does the maths, and you get a clear PDF report you can share or keep.</p>
+                <p class="whatyouget"><b>What you get:</b> a step-by-step form, a PDF report, and your past reports saved in one place.</p>
+                <div class="includes"><span>Step-by-step form</span><span>PDF reports</span><span>Saved history</span></div>
             </div>
             <div class="mock" aria-label="CarbonLens preview">
                 <div class="mock-title"><span>Carbon report — Cotton</span><span>2025</span></div>
                 <div>Cotton footprint<div class="bar-track"><div class="bar-fill" style="width:64%"></div></div></div>
                 <div style="margin-top:10px">Rice footprint<div class="bar-track"><div class="bar-fill blue" style="width:42%"></div></div></div>
                 <div class="mock-row"><span>PDF report</span><span class="pill green">Ready</span></div>
-                <div class="chat-bubble"><b>Helper:</b> &ldquo;How is my footprint calculated?&rdquo; — answered from your own data.</div>
             </div>
         </div>
         <div class="project-row">
             <div>
-                <div class="file-tag">safety app &middot; live monitoring</div>
-                <h3>Driver Monitoring System</h3>
-                <p>A safety tool for transport and fleet businesses. It watches driver attention in real time and keeps a record you can review later — so risky driving is spotted early, instead of only after something goes wrong.</p>
-                <div class="includes"><span>Live attention check</span><span>Review log</span><span>Alerts</span></div>
-            </div>
-            <div class="mock" aria-label="Driver monitoring preview">
-                <div class="mock-title"><span>Driver camera</span><span class="pill green">Live</span></div>
-                <div class="ok">Attention: Focused — driver is looking at the road.</div>
-                <div class="alert">10:42 — Alert: driver looked away for 4 seconds.</div>
-                <div class="mock-row"><span>09:15 — Trip started</span><span class="pill blue">Logged</span></div>
-                <div class="mock-row"><span>10:42 — Attention alert</span><span class="pill yellow">Review</span></div>
-            </div>
-        </div>
-        <div class="project-row">
-            <div>
-                <div class="file-tag">business tool &middot; contact discovery</div>
-                <h3>OmniLead — Find Real Business Contacts</h3>
-                <p>A tool for businesses that need new customers. It finds real business contacts, checks them, removes duplicates, and fills in missing details — finding websites, then emails, phone numbers and social pages from those websites. Everything is kept local on your own computer, so your list stays clean and organised instead of a messy spreadsheet.</p>
-                <div class="includes"><span>Contact discovery</span><span>Email &amp; phone finding</span><span>Clean, deduped lists</span><span>Local-first</span></div>
-            </div>
-            <div class="mock" aria-label="OmniLead preview">
-                <div class="mock-title"><span>New contacts found</span><span>Checked</span></div>
-                <div class="mock-row"><span>Dental clinic — Peshawar</span><span class="pill green">Email found</span></div>
-                <div class="mock-row"><span>Gym — Lahore</span><span class="pill blue">Website found</span></div>
-                <div class="mock-row"><span>Tour operator — Skardu</span><span class="pill green">Phone found</span></div>
-                <div class="mock-row"><span>Duplicate entry removed</span><span class="pill yellow">Cleaned</span></div>
-            </div>
-        </div>
-        <div class="project-row">
-            <div>
-                <div class="file-tag">automation &middot; content</div>
-                <h3>Content &amp; Metadata Automation Suite — incl. Content-Forge</h3>
-                <p>A tool for teams that publish a lot of content. It creates and organises large batches of content in one place — designs, descriptions, and details are prepared for you and sent to the right platforms — instead of handling every single item by hand. It also includes Content-Forge, a video studio that turns an idea into a finished video: AI-written script, voice-over, stock clips, editing, and upload-ready files for YouTube long-form (1920x1080) and TikTok vertical (1080x1920).</p>
-                <div class="includes"><span>Batch content</span><span>Auto descriptions</span><span>YouTube &amp; TikTok video</span><span>Multi-platform</span></div>
-            </div>
-            <div class="mock" aria-label="Content automation preview">
-                <div class="mock-title"><span>Content queue</span><span>128 items</span></div>
-                <div class="mock-row"><span>Summer collection — 24 designs</span><span class="pill green">Done</span></div>
-                <div class="mock-row"><span>New arrivals — descriptions</span><span class="pill blue">Ready</span></div>
-                <div class="mock-row"><span>Weekend sale — 18 posts</span><span class="pill yellow">Scheduled</span></div>
-                <div class="mock-row"><span>Video — YouTube long-form, 1920x1080</span><span class="pill green">Ready</span></div>
-                <div class="mock-row"><span>Video — TikTok vertical, 1080x1920</span><span class="pill blue">Ready</span></div>
-                <div style="margin-top:12px">Batch progress<div class="bar-track"><div class="bar-fill" style="width:76%"></div></div></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<hr class="rule">
-
-<section id="samples">
-    <div class="section-head">
-        <div>
-            <div class="label">sample builds</div>
-            <h2>Sample builds — what I can build for your business</h2>
-        </div>
-        <p>These are examples, not completed client work — to show what your website or dashboard could look like.</p>
-    </div>
-    <div class="project-list">
-        <div class="project-row">
-            <div>
-                <div class="file-tag">sample build &middot; example, not client work</div>
-                <h3>Salon / Clinic Booking Website</h3>
-                <p>An example booking website for a salon or clinic. Customers pick a service, choose a time that suits them, and get a WhatsApp confirmation — and you see every booking in one list, instead of answering the same phone calls all day.</p>
+                <div class="file-tag">example build &middot; booking website</div>
+                <h3>Salon Booking Website</h3>
+                <p>A website for a salon or beauty business. Customers see your services and prices, pick a time that suits them, and book online — no more missed calls or back-and-forth messages to take a booking.</p>
+                <p class="whatyouget"><b>What you get:</b> online booking, a services &amp; prices page, and a WhatsApp confirmation for every booking.</p>
                 <div class="includes"><span>Online booking</span><span>Services &amp; prices</span><span>WhatsApp confirmation</span></div>
             </div>
-            <div class="mock" aria-label="Sample booking website preview">
-                <div class="mock-title"><span>Book an appointment</span><span class="pill green">Sample</span></div>
-                <div class="mock-row"><span>Haircut — 45 mins</span><span>Rs. — your price</span></div>
+            <div class="mock" aria-label="Salon booking website preview">
+                <div class="mock-title"><span>Book an appointment</span><span class="pill green">Example</span></div>
+                <div class="mock-row"><span>Haircut — 45 mins</span><span>Your price</span></div>
                 <div class="mock-row"><span>Today — 10:00, 11:30, 13:00</span><span class="pill blue">Pick a time</span></div>
                 <div class="ok">Booking confirmed — sent to the customer on WhatsApp.</div>
             </div>
         </div>
         <div class="project-row">
             <div>
-                <div class="file-tag">sample build &middot; example, not client work</div>
-                <h3>Business Dashboard</h3>
-                <p>An example dashboard for a small business. Bookings, customers, payments and renewals in one place — so you can see what is coming in, what is due, and what needs attention, without checking five spreadsheets.</p>
-                <div class="includes"><span>Bookings</span><span>Customers</span><span>Payments &amp; renewals</span></div>
+                <div class="file-tag">example build &middot; appointments</div>
+                <h3>Clinic Appointment System</h3>
+                <p>A booking page and simple dashboard for a clinic. Patients book an appointment online, and your team sees the day&rsquo;s appointments in one list — who is coming, when, and what is still to confirm.</p>
+                <p class="whatyouget"><b>What you get:</b> online appointment booking, a daily appointments list, and confirmations without phone tag.</p>
+                <div class="includes"><span>Appointment booking</span><span>Daily list</span><span>Patient dashboard</span></div>
             </div>
-            <div class="mock" aria-label="Sample business dashboard preview">
-                <div class="mock-title"><span>Your business today</span><span class="pill green">Sample</span></div>
-                <div class="mock-row"><span>Bookings today</span><span class="pill blue">12 booked</span></div>
-                <div class="mock-row"><span>Payment received</span><span class="pill green">Paid</span></div>
-                <div class="mock-row"><span>Membership renewal due</span><span class="pill yellow">2 due</span></div>
-                <div style="margin-top:12px">This week<div class="bar-track"><div class="bar-fill" style="width:68%"></div></div></div>
+            <div class="mock" aria-label="Clinic appointment system preview">
+                <div class="mock-title"><span>Today&rsquo;s appointments</span><span class="pill green">Example</span></div>
+                <div class="mock-row"><span>10:00 — Check-up</span><span class="pill green">Confirmed</span></div>
+                <div class="mock-row"><span>11:30 — Follow-up</span><span class="pill blue">New</span></div>
+                <div class="mock-row"><span>13:00 — Consultation</span><span class="pill yellow">To confirm</span></div>
             </div>
         </div>
         <div class="project-row">
             <div>
-                <div class="file-tag">sample build &middot; example, not client work</div>
-                <h3>Tour / Cleaning / Gym Booking Dashboard</h3>
-                <p>An example booking dashboard for a tour operator, cleaning company or gym. Trips or jobs, seats or staff, and payments in one place — so nothing is double-booked, and everyone knows what is happening next.</p>
-                <div class="includes"><span>Trips &amp; jobs</span><span>Seats &amp; staff</span><span>Payments</span></div>
+                <div class="file-tag">example build &middot; memberships</div>
+                <h3>Gym Member Dashboard</h3>
+                <p>A dashboard for a gym. It keeps members, memberships and renewals in one place, so you can see at a glance who has joined, whose membership is ending, and who came in today.</p>
+                <p class="whatyouget"><b>What you get:</b> a member list, membership renewals, and attendance in one simple screen.</p>
+                <div class="includes"><span>Member list</span><span>Renewals</span><span>Attendance</span></div>
             </div>
-            <div class="mock" aria-label="Sample tour and jobs dashboard preview">
-                <div class="mock-title"><span>Trips &amp; jobs</span><span class="pill green">Sample</span></div>
+            <div class="mock" aria-label="Gym member dashboard preview">
+                <div class="mock-title"><span>Members</span><span class="pill green">Example</span></div>
+                <div class="mock-row"><span>Active members</span><span class="pill green">86 members</span></div>
+                <div class="mock-row"><span>Renewals due this week</span><span class="pill yellow">9 due</span></div>
+                <div class="mock-row"><span>Checked in today</span><span class="pill blue">34 visits</span></div>
+                <div style="margin-top:12px">Renewals done<div class="bar-track"><div class="bar-fill" style="width:72%"></div></div></div>
+            </div>
+        </div>
+        <div class="project-row">
+            <div>
+                <div class="file-tag">example build &middot; tours</div>
+                <h3>Tour Booking Dashboard</h3>
+                <p>A booking system for a tour operator. Customers book a trip online, and you see trips, dates, seats and payments in one place — so a seat is never sold twice and nothing is tracked on paper.</p>
+                <p class="whatyouget"><b>What you get:</b> online trip booking, seats and dates in one list, and payments tracked per trip.</p>
+                <div class="includes"><span>Trip booking</span><span>Seats &amp; dates</span><span>Payments</span></div>
+            </div>
+            <div class="mock" aria-label="Tour booking dashboard preview">
+                <div class="mock-title"><span>Trips</span><span class="pill green">Example</span></div>
                 <div class="mock-row"><span>Skardu tour — 14 seats</span><span class="pill green">8 booked</span></div>
-                <div class="mock-row"><span>Cleaning job — Team A</span><span class="pill blue">Assigned</span></div>
-                <div class="mock-row"><span>Gym class — 18:00</span><span class="pill yellow">6 places left</span></div>
+                <div class="mock-row"><span>Hunza tour — 20 seats</span><span class="pill blue">12 booked</span></div>
+                <div class="mock-row"><span>Payment received</span><span class="pill green">Paid</span></div>
+            </div>
+        </div>
+        <div class="project-row">
+            <div>
+                <div class="file-tag">example build &middot; dashboard</div>
+                <h3>Business Dashboard</h3>
+                <p>One simple screen for a small business. Bookings, customers, jobs and payments in one place — so you can see what is coming in, what is due, and what needs attention, without checking five spreadsheets.</p>
+                <p class="whatyouget"><b>What you get:</b> bookings, customers, jobs and payments in one screen, kept up to date.</p>
+                <div class="includes"><span>Bookings</span><span>Customers</span><span>Jobs</span><span>Payments</span></div>
+            </div>
+            <div class="mock" aria-label="Business dashboard preview">
+                <div class="mock-title"><span>Your business today</span><span class="pill green">Example</span></div>
+                <div class="mock-row"><span>Bookings today</span><span class="pill blue">12 booked</span></div>
+                <div class="mock-row"><span>Payment received</span><span class="pill green">Paid</span></div>
+                <div class="mock-row"><span>Jobs pending</span><span class="pill yellow">5 pending</span></div>
             </div>
         </div>
     </div>
-    <p style="margin-top: 28px; color: var(--text-dim); font-size: 0.95rem;">Want one of these for your business? Tell me what you do on WhatsApp or email — I&rsquo;ll tell you what fits and what it would cost, before you commit to anything.</p>
+    <p style="margin-top: 28px; color: var(--text-dim); font-size: 0.95rem;"><b style="color: var(--heading);">Also built:</b> OmniLead — a tool that finds real business contacts and keeps the list clean and organised. Content-Forge — a tool that turns an idea into a finished YouTube or TikTok video, with script, voice-over and editing. Want one of these for your business? Tell me what you do on WhatsApp or email — I&rsquo;ll tell you what fits and what it would cost, before you commit to anything.</p>
 </section>
 
 <hr class="rule">
