@@ -213,6 +213,52 @@
         footer h2 { font-size: 1.4rem; }
         footer { padding: 52px 16px 36px; }
     }
+
+    /* Project filters */
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .filter-btn { padding: 9px 18px; border-radius: 20px; border: 1px solid var(--line); background: #FFFFFF; color: var(--text); font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .project-card.hidden { display: none; }
+
+    /* What would I build for you? */
+    #build-for-you { background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .tab-btn { padding: 10px 18px; border-radius: 20px; border: 1px solid var(--line); background: #FFFFFF; color: var(--text); font-size: 0.92rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .system-panel { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
+    .system-panel h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .system-panel .system-line { color: var(--muted); margin-bottom: 18px; }
+    .result-box { background: #FEF3C7; border-left: 4px solid var(--amber); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; font-size: 0.95rem; }
+    .result-box b { color: var(--text); }
+    .module-list { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+    .module-list li { font-size: 0.95rem; padding-left: 26px; position: relative; }
+    .module-list li::before { content: "\2713"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 700; }
+    .system-panel .btn-primary { border: none; cursor: pointer; font-family: inherit; }
+
+    /* Message builder */
+    .builder { background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; padding: 28px; margin: 0 auto 28px; max-width: 720px; text-align: left; }
+    .builder h3 { font-size: 1.2rem; margin-bottom: 6px; }
+    .builder-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .builder-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .builder label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .builder select, .builder textarea { width: 100%; margin-top: 6px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.95rem; font-family: inherit; color: var(--text); background: #FFFFFF; }
+    .builder textarea { resize: vertical; }
+    .builder-full { display: block; margin-bottom: 16px; }
+    .builder .btn-primary { border: none; cursor: pointer; font-family: inherit; }
+    .msg-output { margin-top: 20px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+    .msg-output p { color: var(--text); font-size: 0.98rem; margin-bottom: 16px; }
+    .msg-actions { justify-content: flex-start; }
+    .msg-actions .btn-secondary, .msg-actions .btn-primary { cursor: pointer; font-family: inherit; }
+    .builder-note { font-size: 0.85rem; color: var(--muted); margin-top: 16px; margin-bottom: 0; }
+
+    @media (max-width: 900px) {
+        .builder-grid { grid-template-columns: 1fr; }
+        .module-list { grid-template-columns: 1fr; }
+        .system-panel { padding: 22px 20px; }
+        .builder { padding: 22px 20px; }
+    }
 </style>
 </head>
 <body>
@@ -341,8 +387,13 @@
         <h2>What I can build for your business</h2>
         <p>Content-Forge and CarbonLens are real builds; the others are example builds, so you can see how yours would work.</p>
     </div>
+    <div class="filter-row" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all" type="button">All projects</button>
+        <button class="filter-btn" data-filter="websites" type="button">Websites</button>
+        <button class="filter-btn" data-filter="dashboards" type="button">Dashboards</button>
+    </div>
     <div class="project-grid">
-                <div class="project-card">
+                <div class="project-card" data-category="websites">
             <div class="project-accent amber"></div>
             <div class="project-body">
                 <div class="project-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16"/><path d="M17 4v16"/><path d="M2 9h5"/><path d="M2 15h5"/><path d="M17 9h5"/><path d="M17 15h5"/></svg></div>
@@ -353,7 +404,7 @@
                 <p class="whatyouget"><b>What you get:</b> script, voice-over, edited video, title and description.</p>
             </div>
         </div>
-<div class="project-card">
+<div class="project-card" data-category="dashboards">
             <div class="project-accent teal"></div>
             <div class="project-body">
                 <div class="project-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
@@ -364,7 +415,7 @@
                 <p class="whatyouget"><b>What you get:</b> step-by-step form, PDF report, saved history.</p>
             </div>
         </div>
-        <div class="project-card">
+        <div class="project-card" data-category="websites">
             <div class="project-accent rose"></div>
             <div class="project-body">
                 <div class="project-icon rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></div>
@@ -375,7 +426,7 @@
                 <p class="whatyouget"><b>What you get:</b> online booking, prices page, WhatsApp confirmation.</p>
             </div>
         </div>
-        <div class="project-card">
+        <div class="project-card" data-category="websites">
             <div class="project-accent blue"></div>
             <div class="project-body">
                 <div class="project-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></div>
@@ -386,7 +437,7 @@
                 <p class="whatyouget"><b>What you get:</b> online booking, daily list, confirmations.</p>
             </div>
         </div>
-        <div class="project-card">
+        <div class="project-card" data-category="dashboards">
             <div class="project-accent orange"></div>
             <div class="project-body">
                 <div class="project-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg></div>
@@ -397,7 +448,7 @@
                 <p class="whatyouget"><b>What you get:</b> member list, renewals, attendance.</p>
             </div>
         </div>
-        <div class="project-card">
+        <div class="project-card" data-category="dashboards">
             <div class="project-accent navy"></div>
             <div class="project-body">
                 <div class="project-icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
@@ -413,6 +464,31 @@
 
 <hr class="rule">
 
+<section id="build-for-you">
+    <div class="section-head">
+        <div class="eyebrow">Pick your business</div>
+        <h2>What would I build for you?</h2>
+        <p>Pick your business type and see exactly what system you would get &mdash; what is included, and what changes for you.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Business types">
+        <button class="tab-btn active" data-system="salon" type="button" role="tab">Salon</button>
+        <button class="tab-btn" data-system="clinic" type="button" role="tab">Clinic</button>
+        <button class="tab-btn" data-system="gym" type="button" role="tab">Gym</button>
+        <button class="tab-btn" data-system="restaurant" type="button" role="tab">Restaurant</button>
+        <button class="tab-btn" data-system="retail" type="button" role="tab">Retail / Kiryana</button>
+        <button class="tab-btn" data-system="any" type="button" role="tab">Any Business</button>
+    </div>
+    <div class="system-panel">
+        <h3 id="systemName">Salon Booking Website</h3>
+        <p class="system-line" id="systemLine">Customers book online instead of calling &mdash; you see every booking in one place.</p>
+        <div class="result-box"><b>Result you get:</b> <span id="systemResult">No more missed calls or double bookings &mdash; every appointment is in one list.</span></div>
+        <ul class="module-list" id="moduleList"></ul>
+        <button class="btn-primary" id="needSystemBtn" type="button">I need this system &rarr;</button>
+    </div>
+</section>
+
+<hr class="rule">
+
 <section id="experience">
     <div class="section-head">
         <div class="eyebrow">Background</div>
@@ -425,6 +501,51 @@
     <div class="eyebrow">Contact</div>
     <h2>Tell me about your business.</h2>
     <p>A website, a booking page, or a dashboard to run things more easily? Message me &mdash; I&rsquo;ll reply within 24 hours.</p>
+    <div class="builder">
+        <h3>Build your message</h3>
+        <p class="builder-sub">Answer three quick questions and I&rsquo;ll build your message &mdash; then you copy or send it yourself.</p>
+        <div class="builder-grid">
+            <label>Your business type
+                <select id="bizType">
+                    <option>Salon</option>
+                    <option>Clinic</option>
+                    <option>Gym</option>
+                    <option>Restaurant</option>
+                    <option>Retail / Kiryana</option>
+                    <option>Any Business</option>
+                </select>
+            </label>
+            <label>Service you need
+                <select id="serviceNeed">
+                    <option>Business Website</option>
+                    <option>Dashboard</option>
+                    <option>AI Chatbot</option>
+                    <option>AI Voice Caller</option>
+                    <option>Video Studio / Content-Forge</option>
+                    <option>Not sure yet</option>
+                </select>
+            </label>
+            <label>How should I reply?
+                <select id="replyVia">
+                    <option>Email</option>
+                    <option>WhatsApp</option>
+                </select>
+            </label>
+        </div>
+        <label class="builder-full">What do you need? (a line or two)
+            <textarea id="needText" rows="3" placeholder="e.g. I want customers to book online instead of calling."></textarea>
+        </label>
+        <button class="btn-primary" id="buildMsgBtn" type="button">Build my message</button>
+        <div class="msg-output" id="msgOutput" hidden>
+            <p id="msgText"></p>
+            <div class="btn-row msg-actions">
+                <button class="btn-secondary" id="copyMsgBtn" type="button">Copy message</button>
+                <a class="btn-primary" id="waMsgBtn" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+                <a class="btn-secondary" id="emailMsgBtn" href="#">Send by Email</a>
+            </div>
+        </div>
+        <p class="builder-note">Nothing is sent automatically &mdash; the message is yours to copy and send.</p>
+    </div>
     <div class="btn-row">
         <a href="mailto:muabdullah0809@gmail.com" class="btn-primary">muabdullah0809@gmail.com</a>
         <a href="https://wa.me/923243676105?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20or%20dashboard." class="btn-secondary" target="_blank">WhatsApp: +92 324 3676105</a>
@@ -442,6 +563,152 @@
     const navLinks = document.getElementById('navLinks');
     navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
     navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    /* Project filters */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            filterBtns.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            const f = btn.getAttribute('data-filter');
+            projectCards.forEach(function (card) {
+                card.classList.toggle('hidden', f !== 'all' && card.getAttribute('data-category') !== f);
+            });
+        });
+    });
+
+    /* Industry tabs: what would I build for you? */
+    const systems = {
+        salon: {
+            biz: 'Salon',
+            name: 'Salon Booking Website',
+            line: 'Customers book online instead of calling \u2014 you see every booking in one place.',
+            result: 'No more missed calls or double bookings \u2014 every appointment is in one list.',
+            modules: ['Online booking', 'Services & prices page', 'Time slots', 'WhatsApp confirmation', 'Daily appointments list']
+        },
+        clinic: {
+            biz: 'Clinic',
+            name: 'Clinic Appointment System',
+            line: 'Patients book online and your team sees the day\u2019s appointments in one list.',
+            result: 'A calmer front desk \u2014 bookings, confirmations and the day\u2019s list in one place.',
+            modules: ['Online booking', 'Daily appointments list', 'Patient records', 'Confirmations & reminders', 'Reports']
+        },
+        gym: {
+            biz: 'Gym',
+            name: 'Gym Member Dashboard',
+            line: 'Members, plans and renewals in one place \u2014 who joined, who\u2019s due, who came in today.',
+            result: 'Renewals stop slipping through \u2014 you always know who is due and who paid.',
+            modules: ['Member list', 'Plans & renewals', 'Renewal reminders', 'Attendance', 'Payments record']
+        },
+        restaurant: {
+            biz: 'Restaurant',
+            name: 'Restaurant Website & Orders',
+            line: 'Customers see your menu, book a table or order \u2014 you see every order in one list.',
+            result: 'Orders and table bookings in one place, instead of scattered phone calls and messages.',
+            modules: ['Online menu', 'Table booking', 'Orders list', 'Daily sales summary', 'WhatsApp orders']
+        },
+        retail: {
+            biz: 'Retail / Kiryana',
+            name: 'Shop Dashboard & Billing',
+            line: 'Stock, billing and daily sales in one simple screen \u2014 no more paper registers.',
+            result: 'You always know what is in stock, what sold today, and what is running low.',
+            modules: ['Stock list', 'Billing', 'Low-stock alerts', 'Supplier records', 'Daily sales report']
+        },
+        any: {
+            biz: 'Any Business',
+            name: 'Business Website & Dashboard',
+            line: 'A clear website that brings customers, plus one screen to run bookings, customers and payments.',
+            result: 'Customers find you and book easily \u2014 and you run the business from one screen.',
+            modules: ['Business website', 'Booking or orders', 'Customer list', 'Payments record', 'Simple dashboard']
+        }
+    };
+    let currentSystem = 'salon';
+    const systemName = document.getElementById('systemName');
+    const systemLine = document.getElementById('systemLine');
+    const systemResult = document.getElementById('systemResult');
+    const moduleList = document.getElementById('moduleList');
+    function showSystem(key) {
+        const s = systems[key];
+        if (!s) return;
+        currentSystem = key;
+        document.querySelectorAll('.tab-btn').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-system') === key);
+        });
+        systemName.textContent = s.name;
+        systemLine.textContent = s.line;
+        systemResult.textContent = s.result;
+        moduleList.innerHTML = '';
+        s.modules.forEach(function (m) {
+            const li = document.createElement('li');
+            li.textContent = m;
+            moduleList.appendChild(li);
+        });
+    }
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { showSystem(btn.getAttribute('data-system')); });
+    });
+    showSystem('salon');
+    document.getElementById('needSystemBtn').addEventListener('click', function () {
+        const sel = document.getElementById('bizType');
+        sel.value = systems[currentSystem].biz;
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* Message builder */
+    const bizType = document.getElementById('bizType');
+    const serviceNeed = document.getElementById('serviceNeed');
+    const replyVia = document.getElementById('replyVia');
+    const needText = document.getElementById('needText');
+    const msgOutput = document.getElementById('msgOutput');
+    const msgText = document.getElementById('msgText');
+    const copyMsgBtn = document.getElementById('copyMsgBtn');
+    const waMsgBtn = document.getElementById('waMsgBtn');
+    const emailMsgBtn = document.getElementById('emailMsgBtn');
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+    }
+    function buildMessage() {
+        const type = bizType.value;
+        const service = serviceNeed.value;
+        const via = replyVia.value;
+        const need = needText.value.trim();
+        let msg = 'Hi Muhammad, I run a ' + type;
+        if (service === 'Not sure yet') {
+            msg += ' and I am not sure yet what I need \u2014 I would like your advice on what fits.';
+        } else {
+            msg += ' and I need a ' + service + '.';
+        }
+        if (need) msg += ' ' + need;
+        msg += ' Please reply on ' + via + '.';
+        msgText.textContent = msg;
+        msgOutput.hidden = false;
+        waMsgBtn.href = 'https://wa.me/923243676105?text=' + encodeURIComponent(msg);
+        emailMsgBtn.href = 'mailto:muabdullah0809@gmail.com?subject=' + encodeURIComponent('New project inquiry') + '&body=' + encodeURIComponent(msg);
+        copyMsgBtn.textContent = 'Copy message';
+        return msg;
+    }
+    document.getElementById('buildMsgBtn').addEventListener('click', buildMessage);
+    copyMsgBtn.addEventListener('click', function () {
+        const msg = msgText.textContent;
+        function done() {
+            copyMsgBtn.textContent = 'Copied';
+            setTimeout(function () { copyMsgBtn.textContent = 'Copy message'; }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).then(done, function () { fallbackCopy(msg); done(); });
+        } else {
+            fallbackCopy(msg);
+            done();
+        }
+    });
 </script>
 
 </body>
