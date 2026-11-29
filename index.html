@@ -34,7 +34,6 @@
     }
     h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; color: var(--text); line-height: 1.25; }
     a { color: var(--accent); }
-    img { display: block; max-width: 100%; }
 
     .nav-wrap { position: fixed; width: 100%; top: 0; z-index: 1000; background: #FFFFFF; border-bottom: 1px solid var(--line); }
     nav { max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
@@ -60,9 +59,43 @@
     .btn-secondary { background: #FFFFFF; border: 1px solid var(--line); color: var(--text); }
     .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
     .hero-note { font-size: 0.88rem; color: var(--muted); margin-top: 18px; }
-    .hero-photo { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
-    .hero-photo img { width: 100%; height: 320px; object-fit: cover; }
-    .hero-photo figcaption { background: #FFFFFF; padding: 14px 18px; font-size: 0.9rem; color: var(--muted); }
+    .hero-caption { font-size: 0.9rem; color: var(--muted); margin-top: 14px; max-width: 520px; }
+
+    /* Browser-window mockups — these show the project itself, not a stock photo */
+    .mock { background: #FFFFFF; border-bottom: 1px solid var(--line); }
+    .mock-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--soft); border-bottom: 1px solid var(--line); }
+    .mock-bar .dot { width: 9px; height: 9px; border-radius: 50%; background: #CBD5E1; flex-shrink: 0; }
+    .mock-url { margin-left: 6px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mock-body { padding: 16px 18px 18px; font-size: 0.9rem; }
+    .mock-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 4px; }
+    .mock-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 8px; }
+    .mock-list { margin-top: 6px; }
+    .mock-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+    .mock-row:first-child { border-top: none; }
+    .mock-row .r-main { font-weight: 500; }
+    .mock-row .r-sub { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+    .pill { font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: rgba(15,118,110,0.1); color: var(--accent); white-space: nowrap; }
+    .pill.grey { background: var(--soft); color: var(--muted); }
+    .pill.navy { background: rgba(22,40,58,0.08); color: var(--text); }
+    .btn-mini { display: inline-block; background: var(--accent); color: #FFFFFF; font-weight: 600; font-size: 0.85rem; padding: 8px 16px; border-radius: 8px; margin-top: 12px; text-decoration: none; }
+    .btn-mini.ghost { background: #FFFFFF; color: var(--text); border: 1px solid var(--line); }
+    .mock-input { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; color: var(--muted); font-size: 0.9rem; margin: 8px 0 4px; background: #FFFFFF; }
+    .mock-note { background: rgba(15,118,110,0.08); border: 1px solid rgba(15,118,110,0.25); border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; margin-top: 12px; }
+    .mock-note b { color: var(--accent); }
+    .bar-track { height: 8px; background: var(--soft); border-radius: 6px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 6px; }
+    .bar-fill.navy { background: var(--text); }
+    .progress { display: flex; gap: 6px; margin: 10px 0 4px; }
+    .progress span { height: 6px; flex: 1; border-radius: 4px; background: var(--soft); }
+    .progress span.on { background: var(--accent); }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .stat { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+    .stat b { display: block; font-size: 1.15rem; line-height: 1.3; }
+    .stat span { font-size: 0.75rem; color: var(--muted); }
+    .slot-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .slot { border: 1px solid var(--line); border-radius: 7px; padding: 5px 11px; font-size: 0.82rem; font-weight: 500; }
+    .slot.on { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .hero-mock { border: 1px solid var(--line); border-radius: 12px; background: #FFFFFF; overflow: hidden; }
 
     .section-head { margin-bottom: 32px; max-width: 680px; }
     .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
@@ -86,7 +119,6 @@
 
     .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .project-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-    .project-card img { width: 100%; height: 180px; object-fit: cover; }
     .project-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
     .project-card .tag { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
     .project-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
@@ -111,8 +143,7 @@
 
     @media (max-width: 900px) {
         .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 132px; }
-        .hero-photo { max-width: 560px; }
-        .hero-photo img { height: 260px; }
+        .hero-mock { max-width: 560px; }
         .steps { grid-template-columns: 1fr 1fr; }
         .project-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -130,7 +161,6 @@
         .section-head h2 { font-size: 1.5rem; }
         .service-grid, .steps, .project-grid { grid-template-columns: 1fr; }
         .service-card { padding: 22px 20px; }
-        .project-card img { height: 200px; }
         footer h2 { font-size: 1.4rem; }
         footer { padding: 52px 20px 36px; }
     }
@@ -164,10 +194,20 @@
         </div>
         <p class="hero-note">Free first chat &middot; Clear quote before you commit &middot; Usually replies within 24 hours</p>
     </div>
-    <figure class="hero-photo">
-        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A small business owner taking a payment from a customer" loading="lazy">
-        <figcaption>Your business, running smoothly &mdash; customers pay, bookings come in, nothing gets lost.</figcaption>
-    </figure>
+    <div>
+        <div class="hero-mock">
+            <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mock-url">salon.example/dashboard</span></div>
+            <div class="mock-body">
+                <div class="mock-title">Example dashboard &mdash; a salon, today</div>
+                <div class="mock-sub">Two appointments, nothing missed.</div>
+                <div class="mock-list">
+                    <div class="mock-row"><span class="r-main">10:00 &mdash; Haircut, Sara<span class="r-sub">45 mins &middot; Chair 1</span></span><span class="pill">Confirmed</span></div>
+                    <div class="mock-row"><span class="r-main">11:30 &mdash; Colour, Ahmed<span class="r-sub">60 mins &middot; Chair 2</span></span><span class="pill grey">New</span></div>
+                </div>
+            </div>
+        </div>
+        <p class="hero-caption">This is an example of what your business gets &mdash; bookings, customers and payments in one place.</p>
+    </div>
 </section>
 
 <hr class="rule">
@@ -257,7 +297,22 @@
     </div>
     <div class="project-grid">
         <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Golden crop field at sunset" loading="lazy">
+            <div class="mock">
+                <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mock-url">carbonlens.example/report</span></div>
+                <div class="mock-body">
+                    <div class="mock-title">Step 2 of 4 &mdash; Cotton area</div>
+                    <div class="progress"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+                    <div class="mock-input">Cotton area (acres): 12</div>
+                    <span class="btn-mini">Next &rarr;</span>
+                    <div class="mock-list" style="margin-top: 14px;">
+                        <div class="mock-row"><span class="r-main">Your report</span><span class="pill">PDF ready</span></div>
+                    </div>
+                    <div style="margin-top: 10px; font-size: 0.85rem; color: var(--muted);">Cotton footprint</div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 68%;"></div></div>
+                    <div style="margin-top: 10px; font-size: 0.85rem; color: var(--muted);">Rice footprint</div>
+                    <div class="bar-track"><div class="bar-fill navy" style="width: 42%;"></div></div>
+                </div>
+            </div>
             <div class="project-body">
                 <div class="tag">Real build &middot; Web app</div>
                 <h3>CarbonLens &mdash; Carbon Footprint Calculator</h3>
@@ -266,7 +321,20 @@
             </div>
         </div>
         <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hair salon interior with styling chairs" loading="lazy">
+            <div class="mock">
+                <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mock-url">salon.example/book</span></div>
+                <div class="mock-body">
+                    <div class="mock-title">Book an appointment</div>
+                    <div class="mock-sub">Pick a service, pick a time.</div>
+                    <div class="mock-list">
+                        <div class="mock-row"><span class="r-main">Haircut &mdash; 45 mins<span class="r-sub">Your price</span></span><span class="pill grey">Select</span></div>
+                        <div class="mock-row"><span class="r-main">Colour &mdash; 60 mins<span class="r-sub">Your price</span></span><span class="pill grey">Select</span></div>
+                    </div>
+                    <div class="slot-row"><span class="slot">10:00</span><span class="slot on">11:30</span><span class="slot">13:00</span></div>
+                    <span class="btn-mini">Book</span>
+                    <div class="mock-note"><b>Booking confirmed</b> &mdash; sent to the customer on WhatsApp.</div>
+                </div>
+            </div>
             <div class="project-body">
                 <div class="tag">Example build &middot; Booking website</div>
                 <h3>Salon Booking Website</h3>
@@ -275,7 +343,19 @@
             </div>
         </div>
         <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Modern dental clinic treatment room" loading="lazy">
+            <div class="mock">
+                <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mock-url">clinic.example/appointments</span></div>
+                <div class="mock-body">
+                    <div class="mock-title">Today&rsquo;s appointments</div>
+                    <div class="mock-sub">Three patients, one list.</div>
+                    <div class="mock-list">
+                        <div class="mock-row"><span class="r-main">10:00 &mdash; Check-up<span class="r-sub">Sara</span></span><span class="pill">Confirmed</span></div>
+                        <div class="mock-row"><span class="r-main">11:30 &mdash; Follow-up<span class="r-sub">Ahmed</span></span><span class="pill grey">New</span></div>
+                        <div class="mock-row"><span class="r-main">13:00 &mdash; Cleaning<span class="r-sub">Ali</span></span><span class="pill grey">Pending</span></div>
+                    </div>
+                    <span class="btn-mini ghost">Book appointment</span>
+                </div>
+            </div>
             <div class="project-body">
                 <div class="tag">Example build &middot; Appointments</div>
                 <h3>Clinic Appointment System</h3>
@@ -284,7 +364,18 @@
             </div>
         </div>
         <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Gym interior with dumbbells and equipment" loading="lazy">
+            <div class="mock">
+                <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mock-url">gym.example/members</span></div>
+                <div class="mock-body">
+                    <div class="mock-title">Members</div>
+                    <div class="mock-sub">Renewals this week: 2</div>
+                    <div class="mock-list">
+                        <div class="mock-row"><span class="r-main">Sara<span class="r-sub">Monthly &middot; renews 12 Dec</span></span><span class="pill">Due soon</span></div>
+                        <div class="mock-row"><span class="r-main">Ahmed<span class="r-sub">Monthly &middot; renews 14 Dec</span></span><span class="pill">Due soon</span></div>
+                        <div class="mock-row"><span class="r-main">Ali<span class="r-sub">Yearly &middot; renews 20 Jan</span></span><span class="pill grey">Active</span></div>
+                    </div>
+                </div>
+            </div>
             <div class="project-body">
                 <div class="tag">Example build &middot; Memberships</div>
                 <h3>Gym Member Dashboard</h3>
@@ -293,7 +384,18 @@
             </div>
         </div>
         <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Mountain peaks above the clouds at sunset" loading="lazy">
+            <div class="mock">
+                <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mock-url">tours.example/hunza</span></div>
+                <div class="mock-body">
+                    <div class="mock-title">Hunza &mdash; 5 days</div>
+                    <div class="mock-sub">12&ndash;16 Dec &middot; Seats left: 4 of 12 &middot; Your price</div>
+                    <span class="btn-mini">Book seat</span>
+                    <div class="mock-list" style="margin-top: 14px;">
+                        <div class="mock-row"><span class="r-main">Skardu &mdash; 4 days<span class="r-sub">6 seats left</span></span><span class="pill grey">View</span></div>
+                        <div class="mock-row"><span class="r-main">Naran &mdash; 3 days<span class="r-sub">2 seats left</span></span><span class="pill grey">View</span></div>
+                    </div>
+                </div>
+            </div>
             <div class="project-body">
                 <div class="tag">Example build &middot; Tours</div>
                 <h3>Tour Booking Dashboard</h3>
@@ -302,7 +404,21 @@
             </div>
         </div>
         <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Small team working on laptops around a table" loading="lazy">
+            <div class="mock">
+                <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mock-url">yourbusiness.example/dashboard</span></div>
+                <div class="mock-body">
+                    <div class="stat-row">
+                        <div class="stat"><b>3</b><span>Bookings today</span></div>
+                        <div class="stat"><b>2</b><span>Payments received</span></div>
+                        <div class="stat"><b>1</b><span>Jobs pending</span></div>
+                    </div>
+                    <div class="mock-list">
+                        <div class="mock-row"><span class="r-main">10:00 &mdash; Haircut, Sara<span class="r-sub">Booking</span></span><span class="pill">Paid</span></div>
+                        <div class="mock-row"><span class="r-main">11:30 &mdash; Cleaning, Team A<span class="r-sub">Job</span></span><span class="pill">Paid</span></div>
+                        <div class="mock-row"><span class="r-main">13:00 &mdash; Tour pickup, Ali<span class="r-sub">Job</span></span><span class="pill grey">Pending</span></div>
+                    </div>
+                </div>
+            </div>
             <div class="project-body">
                 <div class="tag">Example build &middot; Dashboard</div>
                 <h3>Business Dashboard</h3>
